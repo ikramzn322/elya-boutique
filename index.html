@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ÉLYA | Manteaux femme</title>
+  <meta name="description" content="ÉLYA, manteaux femme élégants et chauds, du S au XXL.">
+
+  <!-- Polices : Cormorant Garamond (titres) + Inter (texte) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            // Bleu nuit
+            nuit:  { DEFAULT: '#16213E', deep: '#0B1226', soft: '#24345C' },
+            // Marron
+            brun:  { DEFAULT: '#7A5236', dark: '#4E3322', light: '#B5865F' },
+            // Beige
+            beige: { DEFAULT: '#EFE5D3', light: '#F8F2E8', dark: '#D9C7A9' },
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+
+  <!-- Animations du hero -->
+  <style>
+    /* Fond du hero : dégradé bleu nuit / marron qui se déplace lentement */
+    .hero-bg {
+      background: linear-gradient(120deg, #0B1226, #16213E, #24345C, #4E3322, #16213E, #0B1226);
+      background-size: 300% 300%;
+      animation: gradientShift 18s ease infinite;
+    }
+    @keyframes gradientShift {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Apparition en douceur */
+    .fade-up { opacity: 0; animation: fadeUp 0.9s ease forwards; }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.25s; }
+    .delay-3 { animation-delay: 0.4s; }
+    .delay-4 { animation-delay: 0.55s; }
+    .delay-5 { animation-delay: 0.3s; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    /* Le manteau flotte doucement */
+    .coat-float { animation: coatFloat 6s ease-in-out infinite; }
+    @keyframes coatFloat {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-14px); }
+    }
+
+    /* Pour les personnes qui ont désactivé les animations */
+    @media (prefers-reduced-motion: reduce) {
+      .hero-bg, .coat-float { animation: none; }
+      .fade-up { opacity: 1; animation: none; }
+    }
+  </style>
+</head>
+
+<body class="bg-beige text-nuit font-sans antialiased">
+
+  <!-- ============ HEADER ============ -->
+  <header class="sticky top-0 z-50 bg-nuit-deep/95 text-beige-light backdrop-blur border-b border-brun/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 lg:h-20 grid grid-cols-3 items-center">
+
+      <!-- Colonne gauche : burger (mobile) / menu (PC) -->
+      <div class="justify-self-start">
+        <button id="menu-btn" class="lg:hidden p-2 -ml-2" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+
+        <nav class="hidden lg:block" aria-label="Navigation principale">
+          <ul class="flex gap-6 xl:gap-8 text-xs xl:text-sm uppercase tracking-widest">
+            <li><a href="#nouveautes" class="hover:text-brun-light transition">Nouveautés</a></li>
+            <li><a href="#robes" class="hover:text-brun-light transition">Robes</a></li>
+            <li><a href="#manteaux" class="hover:text-brun-light transition">Manteaux</a></li>
+            <li><a href="#hauts" class="hover:text-brun-light transition">Hauts</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <!-- Colonne centrale : logo -->
+      <a href="/" class="justify-self-center font-serif text-3xl lg:text-4xl tracking-[0.3em] pl-[0.3em]" aria-label="ÉLYA, retour à l'accueil">
+        ÉLYA
+      </a>
+
+      <!-- Colonne droite : recherche + panier -->
+      <div class="justify-self-end flex items-center gap-3 sm:gap-5">
+        <button id="search-btn" class="p-2 hover:text-brun-light transition" aria-label="Rechercher">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="m20 20-3.5-3.5"/>
+          </svg>
+        </button>
+        <button id="cart-btn" class="relative p-2 -mr-2 hover:text-brun-light transition" aria-label="Ouvrir le panier">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l-1 13H7L6 7Zm3 0a3 3 0 0 1 6 0"/>
+          </svg>
+          <span id="cart-count" class="hidden absolute top-0 right-[-4px] min-w-[18px] h-[18px] px-1 rounded-full bg-brun-light text-nuit-deep text-[10px] leading-[18px] text-center font-medium">0</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ============ MENU MOBILE ============ -->
+  <div id="mobile-menu" class="hidden fixed inset-0 top-16 z-40 bg-gradient-to-b from-nuit-deep to-nuit text-beige-light lg:hidden overflow-y-auto">
+    <nav class="px-6 py-10" aria-label="Menu mobile">
+      <ul class="space-y-6 font-serif text-3xl">
+        <li><a href="#nouveautes" class="mobile-link block hover:text-brun-light transition">Nouveautés</a></li>
+        <li><a href="#robes" class="mobile-link block hover:text-brun-light transition">Robes</a></li>
+        <li><a href="#manteaux" class="mobile-link block hover:text-brun-light transition">Manteaux</a></li>
+        <li><a href="#hauts" class="mobile-link block hover:text-brun-light transition">Hauts</a></li>
+      </ul>
+      <div class="mt-10 pt-8 border-t border-beige/20 text-sm uppercase tracking-widest space-y-4">
+        <a href="#" class="block hover:text-brun-light transition">Mon compte</a>
+        <a href="/aide/contact" class="block hover:text-brun-light transition">Contact</a>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ============ RECHERCHE (fenêtre) ============ -->
+  <div id="search-overlay" class="hidden fixed inset-0 z-[90] bg-nuit-deep/70 backdrop-blur-sm p-4 sm:p-8" role="dialog" aria-modal="true" aria-label="Rechercher un produit">
+    <div class="max-w-2xl mx-auto bg-beige-light text-nuit shadow-2xl rounded-2xl overflow-hidden flex flex-col max-h-[calc(100svh-2rem)] sm:max-h-[calc(100svh-4rem)]">
+
+      <div class="flex items-center gap-3 px-5 py-4 border-b border-beige-dark">
+        <svg class="w-5 h-5 text-nuit/60 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="m20 20-3.5-3.5"/>
+        </svg>
+        <input id="search-input" type="text" inputmode="search" autocomplete="off" spellcheck="false"
+          placeholder="Rechercher un manteau, une couleur..."
+          class="flex-1 min-w-0 bg-transparent text-base focus:outline-none placeholder:text-nuit/40">
+        <button id="search-close" type="button" class="p-1 -mr-1 hover:text-brun transition" aria-label="Fermer la recherche">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div id="search-results" class="overflow-y-auto p-2" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- ============ PANIER (panneau latéral) ============ -->
+  <div id="cart-overlay" class="hidden fixed inset-0 z-[60] bg-nuit-deep/60"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 bottom-0 z-[70] w-full sm:max-w-md bg-beige-light text-nuit flex flex-col translate-x-full transition-transform duration-300" aria-label="Panier" aria-hidden="true">
+
+    <div class="flex items-center justify-between px-6 h-16 lg:h-20 bg-gradient-to-r from-nuit-deep to-nuit text-beige-light shrink-0">
+      <h2 class="font-serif text-3xl">Panier</h2>
+      <button id="cart-close" class="p-2 -mr-2 hover:text-brun-light transition" aria-label="Fermer le panier">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="cart-items" class="flex-1 overflow-y-auto px-6 py-4"></div>
+
+    <div id="cart-footer" class="shrink-0 border-t border-beige-dark px-6 py-5 space-y-4 bg-gradient-to-t from-beige to-beige-light">
+      <p id="cart-note" class="hidden text-sm text-brun" role="status"></p>
+      <div class="flex justify-between items-baseline">
+        <span class="text-xs uppercase tracking-widest">Total</span>
+        <span id="cart-total" class="font-serif text-3xl">0 DA</span>
+      </div>
+      <button id="checkout-btn" disabled
+        class="w-full bg-gradient-to-r from-nuit to-nuit-soft text-beige-light text-sm uppercase tracking-widest px-8 py-4 hover:from-brun-dark hover:to-brun transition disabled:opacity-50 disabled:cursor-not-allowed">
+        Commander
+      </button>
+    </div>
+  </aside>
+
+  <!-- ============ FORMULAIRE DE COMMANDE (fenêtre) ============ -->
+  <div id="checkout-modal" class="hidden fixed inset-0 z-[80] bg-nuit-deep/70 flex justify-center p-4 overflow-y-auto">
+    <div class="bg-beige-light text-nuit w-full max-w-lg p-6 sm:p-8 my-auto">
+
+      <!-- Formulaire -->
+      <form id="checkout-form" class="space-y-4" novalidate>
+        <div class="flex items-start justify-between gap-4">
+          <h2 class="font-serif text-3xl">Finaliser la commande</h2>
+          <button type="button" id="checkout-close" class="p-1 -mr-1 hover:text-brun transition" aria-label="Fermer">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/>
+            </svg>
+          </button>
+        </div>
+
+        <div>
+          <label for="c-name" class="block text-xs uppercase tracking-widest mb-1">Nom complet *</label>
+          <input id="c-name" type="text" required maxlength="100" autocomplete="name"
+            class="w-full bg-white border border-nuit/30 px-3 py-2 text-sm focus:outline-none focus:border-brun">
+        </div>
+
+        <div>
+          <label for="c-phone" class="block text-xs uppercase tracking-widest mb-1">Numéro de téléphone *</label>
+          <input id="c-phone" type="tel" inputmode="tel" required maxlength="20" autocomplete="tel" placeholder="05 55 12 34 56"
+            class="w-full bg-white border border-nuit/30 px-3 py-2 text-sm focus:outline-none focus:border-brun">
+        </div>
+
+        <div>
+          <label for="c-wilaya" class="block text-xs uppercase tracking-widest mb-1">Wilaya *</label>
+          <select id="c-wilaya" required
+            class="w-full bg-white border border-nuit/30 px-3 py-2 text-sm focus:outline-none focus:border-brun">
+            <option value="">Chargement...</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="c-commune" class="block text-xs uppercase tracking-widest mb-1">Commune *</label>
+          <input id="c-commune" type="text" required maxlength="60" autocomplete="address-level2"
+            class="w-full bg-white border border-nuit/30 px-3 py-2 text-sm focus:outline-none focus:border-brun">
+        </div>
+
+        <!-- Mode de livraison -->
+        <fieldset>
+          <legend class="block text-xs uppercase tracking-widest mb-2">Mode de livraison *</legend>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="cursor-pointer">
+              <input type="radio" name="delivery" value="domicile" checked class="peer sr-only">
+              <span class="block border border-nuit/30 bg-white px-3 py-3 text-sm text-center transition peer-checked:bg-nuit peer-checked:text-beige-light peer-checked:border-nuit peer-focus-visible:ring-2 peer-focus-visible:ring-brun">
+                À domicile
+              </span>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="delivery" value="bureau" class="peer sr-only">
+              <span class="block border border-nuit/30 bg-white px-3 py-3 text-sm text-center transition peer-checked:bg-nuit peer-checked:text-beige-light peer-checked:border-nuit peer-focus-visible:ring-2 peer-focus-visible:ring-brun">
+                Au bureau de livraison
+              </span>
+            </label>
+          </div>
+          <p id="delivery-hint" class="text-xs text-nuit/60 mt-2"></p>
+        </fieldset>
+
+        <!-- Adresse : seulement pour la livraison à domicile -->
+        <div id="address-wrap">
+          <label for="c-address" class="block text-xs uppercase tracking-widest mb-1">Adresse complète *</label>
+          <textarea id="c-address" maxlength="300" rows="3" autocomplete="street-address" placeholder="Rue, quartier, numéro de la maison ou de l'immeuble..."
+            class="w-full bg-white border border-nuit/30 px-3 py-2 text-sm focus:outline-none focus:border-brun"></textarea>
+        </div>
+
+        <div>
+          <label for="c-email" class="block text-xs uppercase tracking-widest mb-1">Email <span class="normal-case tracking-normal text-nuit/60">(facultatif)</span></label>
+          <input id="c-email" type="email" maxlength="150" autocomplete="email"
+            class="w-full bg-white border border-nuit/30 px-3 py-2 text-sm focus:outline-none focus:border-brun">
+          <p class="text-xs text-nuit/60 mt-1">Pour être prévenue de nos nouveautés.</p>
+        </div>
+
+        <div class="flex justify-between items-baseline pt-2 border-t border-beige-dark">
+          <span class="text-xs uppercase tracking-widest">Total</span>
+          <span id="checkout-total" class="font-serif text-3xl">0 DA</span>
+        </div>
+
+        <p id="checkout-error" class="hidden text-sm text-brun" role="alert"></p>
+
+        <button type="submit" id="checkout-submit"
+          class="w-full bg-gradient-to-r from-nuit to-nuit-soft text-beige-light text-sm uppercase tracking-widest px-8 py-4 hover:from-brun-dark hover:to-brun transition disabled:opacity-60">
+          Confirmer la commande
+        </button>
+      </form>
+
+      <!-- Confirmation -->
+      <div id="checkout-success" class="hidden text-center py-6">
+        <p class="text-xs uppercase tracking-[0.3em] text-brun mb-3">Merci</p>
+        <h2 class="font-serif text-4xl mb-4">Commande enregistrée</h2>
+        <p id="success-text" class="text-sm text-nuit/70 mb-8"></p>
+        <button type="button" id="success-close"
+          class="bg-gradient-to-r from-nuit to-nuit-soft text-beige-light text-sm uppercase tracking-widest px-8 py-4 hover:from-brun-dark hover:to-brun transition">
+          Continuer mes achats
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <main>
+
+    <!-- ============ HERO ============ -->
+    <section id="hero" class="hero-bg relative min-h-[calc(100svh-4rem)] lg:min-h-[calc(100svh-5rem)] flex items-center text-beige-light overflow-hidden">
+
+      <!-- Dégradé en bas du hero pour adoucir la transition -->
+      <div class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-nuit-deep/60 to-transparent" aria-hidden="true"></div>
+
+      <div class="relative max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-12 lg:py-16 grid lg:grid-cols-2 gap-10 items-center">
+
+        <!-- Texte -->
+        <div class="max-w-xl">
+          <p class="fade-up delay-1 text-xs sm:text-sm uppercase tracking-[0.3em] text-brun-light mb-4">Collection manteaux</p>
+          <h1 class="fade-up delay-2 font-serif text-5xl sm:text-6xl lg:text-7xl leading-tight mb-6">
+            L'élégance<br>de l'hiver
+          </h1>
+          <p class="fade-up delay-3 text-base sm:text-lg font-light text-beige/90 mb-8 max-w-md">
+            Des manteaux chauds, élégants et intemporels, du S au XXL, pensés pour vous accompagner toute la saison.
+          </p>
+          <div class="fade-up delay-4 flex flex-col sm:flex-row gap-4">
+            <a href="#nouveautes" class="bg-gradient-to-r from-beige to-beige-dark text-nuit-deep text-sm uppercase tracking-widest px-8 py-4 text-center hover:from-brun-light hover:to-brun-light transition">
+              Découvrir la collection
+            </a>
+            <a href="#nouveautes" class="border border-beige/70 text-sm uppercase tracking-widest px-8 py-4 text-center hover:bg-beige hover:text-nuit-deep transition">
+              Voir les nouveautés
+            </a>
+          </div>
+        </div>
+
+        <!-- Photo du manteau : apparition, flottement et effet de profondeur -->
+        <div class="fade-up delay-5 flex justify-center items-center">
+          <div id="coat-parallax" style="transition: transform 0.25s ease-out; will-change: transform;">
+            <img src="assets/images/manteau-hero.png" alt="Manteau mi-long bleu nuit ÉLYA" fetchpriority="high"
+              class="coat-float w-64 sm:w-80 lg:w-[26rem] max-h-[70vh] object-contain"
+              style="filter: drop-shadow(0 25px 35px rgba(0, 0, 0, 0.45));">
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============ PRODUITS ============ -->
+    <section id="nouveautes" class="bg-gradient-to-b from-beige-dark/50 via-beige to-beige-light scroll-mt-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+
+        <div class="text-center mb-8">
+          <p id="section-eyebrow" class="text-xs sm:text-sm uppercase tracking-[0.3em] text-brun mb-3">Sélection</p>
+          <h2 id="section-title" class="font-serif text-4xl lg:text-5xl">Nos nouveautés</h2>
+        </div>
+
+        <!-- Filtres par catégorie -->
+        <nav class="flex flex-wrap justify-center gap-2 mb-12" aria-label="Filtrer par catégorie">
+          <a href="#nouveautes" data-filter="nouveautes" class="filter-link text-xs uppercase tracking-widest px-5 py-2 border transition">Tout</a>
+          <a href="#robes" data-filter="robes" class="filter-link text-xs uppercase tracking-widest px-5 py-2 border transition">Robes</a>
+          <a href="#manteaux" data-filter="manteaux" class="filter-link text-xs uppercase tracking-widest px-5 py-2 border transition">Manteaux</a>
+          <a href="#hauts" data-filter="hauts" class="filter-link text-xs uppercase tracking-widest px-5 py-2 border transition">Hauts</a>
+        </nav>
+
+        <!-- Grille : remplie par JavaScript depuis la base de données -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12">
+          <p class="col-span-full text-center text-nuit/60">Chargement des produits...</p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="bg-gradient-to-b from-nuit to-nuit-deep text-beige-light">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-8">
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
+
+        <!-- Marque -->
+        <div>
+          <a href="/" class="font-serif text-3xl tracking-[0.3em]" aria-label="ÉLYA, retour à l'accueil">ÉLYA</a>
+          <p class="mt-4 text-sm font-light text-beige/70 max-w-xs">
+            Des manteaux chauds, élégants et intemporels, du S au XXL.
+          </p>
+        </div>
+
+        <!-- Boutique -->
+        <nav aria-label="Boutique">
+          <h3 class="text-xs uppercase tracking-[0.25em] text-brun-light mb-4">Boutique</h3>
+          <ul class="space-y-3 text-sm font-light">
+            <li><a href="#nouveautes" class="hover:text-brun-light transition">Nouveautés</a></li>
+            <li><a href="#robes" class="hover:text-brun-light transition">Robes</a></li>
+            <li><a href="#manteaux" class="hover:text-brun-light transition">Manteaux</a></li>
+            <li><a href="#hauts" class="hover:text-brun-light transition">Hauts</a></li>
+          </ul>
+        </nav>
+
+        <!-- Aide -->
+        <nav aria-label="Aide">
+          <h3 class="text-xs uppercase tracking-[0.25em] text-brun-light mb-4">Aide</h3>
+          <ul class="space-y-3 text-sm font-light">
+            <li><a href="/aide/livraison" class="hover:text-brun-light transition">Livraison</a></li>
+            <li><a href="/aide/retours" class="hover:text-brun-light transition">Retours et échanges</a></li>
+            <li><a href="/aide/tailles" class="hover:text-brun-light transition">Guide des tailles</a></li>
+            <li><a href="/aide/contact" class="hover:text-brun-light transition">Contact</a></li>
+          </ul>
+        </nav>
+
+        <!-- Newsletter -->
+        <div>
+          <h3 class="text-xs uppercase tracking-[0.25em] text-brun-light mb-4">Newsletter</h3>
+          <p class="text-sm font-light text-beige/70 mb-4">Recevez nos nouveautés et offres exclusives.</p>
+          <form class="flex">
+            <label for="email" class="sr-only">Votre adresse e-mail</label>
+            <input id="email" type="email" placeholder="Votre e-mail" required
+              class="flex-1 min-w-0 bg-transparent border border-beige/30 px-4 py-3 text-sm placeholder:text-beige/40 focus:outline-none focus:border-brun-light">
+            <button type="submit" class="bg-brun px-5 text-sm uppercase tracking-widest hover:bg-brun-light hover:text-nuit-deep transition">
+              OK
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- Bas de page -->
+      <div class="mt-12 pt-6 border-t border-beige/15 flex flex-col sm:flex-row gap-3 justify-between items-center text-xs text-beige/50">
+        <p>&copy; 2026 ÉLYA. Tous droits réservés.</p>
+        <ul class="flex gap-6">
+          <li><a href="#" class="hover:text-brun-light transition">Mentions légales</a></li>
+          <li><a href="#" class="hover:text-brun-light transition">Confidentialité</a></li>
+          <li><a href="#" class="hover:text-brun-light transition">CGV</a></li>
+        </ul>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ============ JAVASCRIPT ============ -->
+  <script>
+    // ---------- Utilitaires ----------
+    // Prix en dinars algériens : sans décimales, ex. « 8 900 DA »
+    const dzd = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 });
+    const euro = { format: (n) => dzd.format(Math.round(n)) + '\u00A0DA' };
+
+    // Protège contre l'injection de code dans les textes venant de la base
+    function esc(value) {
+      return String(value ?? '').replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    // ---------- Hero : léger effet de profondeur avec la souris (PC uniquement) ----------
+    (function () {
+      const hero = document.getElementById('hero');
+      const coat = document.getElementById('coat-parallax');
+      const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!hero || !coat || !canHover || reduceMotion) return;
+
+      hero.addEventListener('mousemove', (e) => {
+        const r = hero.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        coat.style.transform = `translate3d(${x * -24}px, ${y * -16}px, 0)`;
+      });
+      hero.addEventListener('mouseleave', () => {
+        coat.style.transform = 'translate3d(0, 0, 0)';
+      });
+    })();
+
+    // ---------- Menu mobile ----------
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    function setMenu(open) {
+      mobileMenu.classList.toggle('hidden', !open);
+      menuBtn.setAttribute('aria-expanded', open);
+      menuBtn.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+      document.body.classList.toggle('overflow-hidden', open);
+      menuBtn.innerHTML = open
+        ? '<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>'
+        : '<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>';
+    }
+
+    menuBtn.addEventListener('click', () => {
+      if (mobileMenu.classList.contains('hidden')) setCart(false);
+      setMenu(mobileMenu.classList.contains('hidden'));
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => setMenu(false));
+    });
+
+    window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => {
+      if (e.matches) setMenu(false);
+    });
+
+    // ---------- Panier : état ----------
+    // Une ligne du panier : { id, qty, color?, size? }
+    const CART_KEY = 'elya_cart';
+    const MAX_PER_LINE = 10;
+    let productsById = new Map();
+    let cart = loadCart();
+
+    function loadCart() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(CART_KEY));
+        return Array.isArray(raw)
+          ? raw.filter(i => Number.isInteger(i.id) && Number.isInteger(i.qty) && i.qty > 0)
+          : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveCart() {
+      try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch {}
+    }
+
+    const hasVariants = (p) => Array.isArray(p.variants) && p.variants.length > 0;
+    const findVariant = (p, color, size) => (p.variants || []).find(v => v.color === color && v.size === size);
+
+    // Quantité maximale pour une ligne (stock de la taille, ou stock du produit s'il n'a pas de tailles)
+    function lineCap(line, p) {
+      if (hasVariants(p)) {
+        const v = findVariant(p, line.color, line.size);
+        return v ? Math.max(0, Math.min(v.stock, MAX_PER_LINE)) : 0;
+      }
+      return Math.max(0, Math.min(p.stock, MAX_PER_LINE));
+    }
+
+    // Retire les produits disparus et ajuste les quantités au stock réel
+    function reconcileCart() {
+      cart = cart
+        .map(line => {
+          const p = productsById.get(line.id);
+          if (!p) return null;
+
+          if (hasVariants(p)) {
+            if (!line.color || !line.size) return null;   // produit avec tailles : couleur et taille obligatoires
+            const cap = lineCap(line, p);
+            return cap > 0 ? { id: line.id, qty: Math.min(line.qty, cap), color: line.color, size: line.size } : null;
+          }
+
+          const cap = lineCap(line, p);
+          return cap > 0 ? { id: line.id, qty: Math.min(line.qty, cap) } : null;
+        })
+        .filter(Boolean);
+      saveCart();
+    }
+
+    function cartTotalValue() {
+      let total = 0;
+      for (const line of cart) {
+        const p = productsById.get(line.id);
+        if (p) total += p.price * line.qty;
+      }
+      return Math.round(total * 100) / 100;
+    }
+
+    // ---------- Panier : panneau ----------
+    const cartBtn = document.getElementById('cart-btn');
+    const cartDrawer = document.getElementById('cart-drawer');
+    const cartOverlay = document.getElementById('cart-overlay');
+    const cartItems = document.getElementById('cart-items');
+    const cartCount = document.getElementById('cart-count');
+    const cartTotal = document.getElementById('cart-total');
+    const cartNote = document.getElementById('cart-note');
+    const checkoutBtn = document.getElementById('checkout-btn');
+    let noteTimer;
+
+    function setCart(open) {
+      cartDrawer.classList.toggle('translate-x-full', !open);
+      cartDrawer.setAttribute('aria-hidden', !open);
+      cartOverlay.classList.toggle('hidden', !open);
+      document.body.classList.toggle('overflow-hidden', open);
+      if (open) {
+        setMenu(false);
+        document.body.classList.add('overflow-hidden');
+      }
+    }
+
+    function showNote(message) {
+      cartNote.textContent = message;
+      cartNote.classList.remove('hidden');
+      clearTimeout(noteTimer);
+      noteTimer = setTimeout(() => cartNote.classList.add('hidden'), 3000);
+    }
+
+    function cartLine(line, index, p) {
+      const img = p.image
+        ? `<img src="assets/images/${esc(p.image)}" alt="" onerror="this.remove()" class="w-full h-full object-cover">`
+        : '';
+      const variant = line.color && line.size
+        ? `<p class="text-xs text-nuit/60 mt-0.5">${esc(line.color)} · ${esc(line.size)}</p>`
+        : '';
+      return `
+        <article class="flex gap-4 py-4 border-b border-beige-dark">
+          <a href="/produit/${p.id}" class="w-20 h-[106px] bg-gradient-to-br from-beige-dark to-brun-light/40 shrink-0 overflow-hidden">${img}</a>
+          <div class="flex-1 min-w-0 flex flex-col">
+            <h3 class="font-serif text-xl truncate">${esc(p.name)}</h3>
+            ${variant}
+            <p class="text-sm text-nuit/70">${euro.format(p.price)}</p>
+            <div class="mt-auto flex items-center justify-between">
+              <div class="flex items-center border border-nuit/30">
+                <button data-cart="dec" data-i="${index}" class="w-8 h-8 hover:bg-beige transition" aria-label="Retirer une unité">−</button>
+                <span class="w-8 text-center text-sm">${line.qty}</span>
+                <button data-cart="inc" data-i="${index}" class="w-8 h-8 hover:bg-beige transition" aria-label="Ajouter une unité">+</button>
+              </div>
+              <button data-cart="remove" data-i="${index}" class="text-xs uppercase tracking-widest text-nuit/60 hover:text-brun transition">Retirer</button>
+            </div>
+          </div>
+        </article>`;
+    }
+
+    function renderCart() {
+      let count = 0;
+      const rows = [];
+
+      cart.forEach((line, index) => {
+        const p = productsById.get(line.id);
+        if (!p) return;
+        count += line.qty;
+        rows.push(cartLine(line, index, p));
+      });
+
+      cartItems.innerHTML = rows.length
+        ? rows.join('')
+        : '<p class="text-nuit/60 text-center py-16">Votre panier est vide.</p>';
+
+      cartCount.textContent = count;
+      cartCount.classList.toggle('hidden', count === 0);
+      cartTotal.textContent = euro.format(cartTotalValue());
+      checkoutBtn.disabled = count === 0;
+    }
+
+    // Ajout direct, réservé aux produits sans tailles
+    function addToCart(id) {
+      const p = productsById.get(id);
+      if (!p) return;
+
+      if (hasVariants(p)) {
+        window.location.href = '/produit/' + id;
+        return;
+      }
+
+      const line = cart.find(l => l.id === id && !l.color);
+      const current = line ? line.qty : 0;
+
+      if (current >= lineCap({ id }, p)) {
+        showNote(`Quantité maximale atteinte pour « ${p.name} ».`);
+        setCart(true);
+        return;
+      }
+      if (line) line.qty++; else cart.push({ id, qty: 1 });
+
+      saveCart();
+      renderCart();
+      setCart(true);
+    }
+
+    cartItems.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-cart]');
+      if (!btn) return;
+      const line = cart[Number(btn.dataset.i)];
+      if (!line) return;
+      const p = productsById.get(line.id);
+      if (!p) return;
+
+      if (btn.dataset.cart === 'inc') {
+        if (line.qty < lineCap(line, p)) line.qty++;
+        else showNote(`Quantité maximale atteinte pour « ${p.name} ».`);
+      } else if (btn.dataset.cart === 'dec') {
+        line.qty--;
+      } else if (btn.dataset.cart === 'remove') {
+        line.qty = 0;
+      }
+
+      cart = cart.filter(l => l.qty > 0);
+      saveCart();
+      renderCart();
+    });
+
+    cartBtn.addEventListener('click', () => setCart(true));
+    document.getElementById('cart-close').addEventListener('click', () => setCart(false));
+    cartOverlay.addEventListener('click', () => setCart(false));
+
+    // ---------- Commande ----------
+    const checkoutModal = document.getElementById('checkout-modal');
+    const checkoutForm = document.getElementById('checkout-form');
+    const checkoutSuccess = document.getElementById('checkout-success');
+    const checkoutError = document.getElementById('checkout-error');
+    const checkoutSubmit = document.getElementById('checkout-submit');
+    const wilayaSelect = document.getElementById('c-wilaya');
+    const addressWrap = document.getElementById('address-wrap');
+    const deliveryHint = document.getElementById('delivery-hint');
+
+    // Liste des wilayas, chargée depuis le serveur
+    async function loadWilayas() {
+      try {
+        const res = await fetch('/api/wilayas');
+        if (!res.ok) throw new Error('Erreur serveur');
+        const list = await res.json();
+
+        const numbered = list.filter(w => w.code);
+        const recent = list.filter(w => !w.code);
+
+        wilayaSelect.innerHTML =
+          '<option value="">Choisir une wilaya</option>' +
+          numbered.map(w => `<option value="${esc(w.name)}">${esc(w.code)} - ${esc(w.name)}</option>`).join('') +
+          (recent.length
+            ? `<optgroup label="Nouvelles wilayas">${recent.map(w => `<option value="${esc(w.name)}">${esc(w.name)}</option>`).join('')}</optgroup>`
+            : '');
+      } catch (err) {
+        wilayaSelect.innerHTML = '<option value="">Liste indisponible, rechargez la page</option>';
+        console.error(err);
+      }
+    }
+
+    function deliveryType() {
+      return checkoutForm.querySelector('input[name="delivery"]:checked').value;
+    }
+
+    // Affiche l'adresse seulement pour la livraison à domicile
+    function updateDeliveryUI() {
+      const home = deliveryType() === 'domicile';
+      addressWrap.classList.toggle('hidden', !home);
+      deliveryHint.textContent = home
+        ? 'Le colis est livré à votre adresse.'
+        : 'Vous récupérez votre colis au bureau de livraison de votre wilaya. Nous vous appellerons pour confirmer le bureau.';
+    }
+
+    checkoutForm.querySelectorAll('input[name="delivery"]').forEach(radio => {
+      radio.addEventListener('change', updateDeliveryUI);
+    });
+
+    function openCheckout() {
+      if (cart.length === 0) return;
+      document.getElementById('checkout-total').textContent = euro.format(cartTotalValue());
+      checkoutError.classList.add('hidden');
+      checkoutForm.classList.remove('hidden');
+      checkoutSuccess.classList.add('hidden');
+      updateDeliveryUI();
+      checkoutModal.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+      document.getElementById('c-name').focus();
+    }
+
+    function closeCheckout() {
+      checkoutModal.classList.add('hidden');
+    }
+
+    checkoutBtn.addEventListener('click', openCheckout);
+    document.getElementById('checkout-close').addEventListener('click', closeCheckout);
+
+    document.getElementById('success-close').addEventListener('click', () => {
+      closeCheckout();
+      setCart(false);
+    });
+
+    function showCheckoutError(message) {
+      checkoutError.textContent = message;
+      checkoutError.classList.remove('hidden');
+    }
+
+    checkoutForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      checkoutError.classList.add('hidden');
+
+      const name = document.getElementById('c-name').value.trim();
+      const phone = document.getElementById('c-phone').value.trim();
+      const wilaya = wilayaSelect.value;
+      const commune = document.getElementById('c-commune').value.trim();
+      const delivery = deliveryType();
+      const address = document.getElementById('c-address').value.trim();
+      const email = document.getElementById('c-email').value.trim();
+
+      // Numéro mobile algérien : 05, 06 ou 07 + 8 chiffres (avec ou sans +213)
+      const phoneClean = phone.replace(/[\s.\-()]/g, '').replace(/^(\+213|00213)/, '0');
+
+      if (!name) return showCheckoutError('Merci d\'indiquer votre nom complet.');
+      if (!/^0[567]\d{8}$/.test(phoneClean)) return showCheckoutError('Merci d\'indiquer un numéro de mobile valide (ex. 0555 12 34 56).');
+      if (!wilaya) return showCheckoutError('Merci de choisir votre wilaya.');
+      if (commune.length < 2) return showCheckoutError('Merci d\'indiquer votre commune.');
+      if (delivery === 'domicile' && address.length < 5) return showCheckoutError('Merci d\'indiquer votre adresse complète.');
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showCheckoutError('Cet email ne semble pas valide. Corrigez-le ou laissez le champ vide.');
+
+      checkoutSubmit.disabled = true;
+      checkoutSubmit.textContent = 'Envoi en cours...';
+
+      try {
+        const res = await fetch('/api/orders', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            customer_name: name,
+            phone,
+            wilaya,
+            commune,
+            delivery_type: delivery,
+            address: delivery === 'domicile' ? address : '',
+            email,
+            items: cart.map(l => ({ id: l.id, quantity: l.qty, color: l.color || '', size: l.size || '' })),
+          }),
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+          showCheckoutError(data.error || 'Une erreur est survenue.');
+          loadProducts(); // stock ou produits peut-être modifiés : on recharge
+          return;
+        }
+
+        // Succès : on vide le panier et on affiche la confirmation
+        cart = [];
+        saveCart();
+        renderCart();
+        checkoutForm.reset();
+        updateDeliveryUI();
+        document.getElementById('success-text').textContent =
+          `Votre commande n°${data.order_id} (${euro.format(data.total)}) a bien été enregistrée. Nous vous appellerons très vite pour la confirmer.`;
+        checkoutForm.classList.add('hidden');
+        checkoutSuccess.classList.remove('hidden');
+        loadProducts();
+      } catch (err) {
+        showCheckoutError('Impossible de joindre le serveur. Réessayez.');
+      } finally {
+        checkoutSubmit.disabled = false;
+        checkoutSubmit.textContent = 'Confirmer la commande';
+      }
+    });
+
+    // Touche Échap : ferme d'abord la recherche, puis la commande, puis le panier et le menu
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      if (!searchOverlay.classList.contains('hidden')) { setSearch(false); return; }
+      if (!checkoutModal.classList.contains('hidden')) { closeCheckout(); return; }
+      setCart(false);
+      setMenu(false);
+    });
+
+    // ---------- Catégories : filtres ----------
+    const FILTERS = {
+      nouveautes: { category: null,        eyebrow: 'Sélection',  title: 'Nos nouveautés' },
+      robes:      { category: 'robes',     eyebrow: 'Collection', title: 'Robes' },
+      manteaux:   { category: 'manteaux',  eyebrow: 'Collection', title: 'Manteaux' },
+      hauts:      { category: 'hauts',     eyebrow: 'Collection', title: 'Hauts' },
+    };
+    const CATEGORY_LABELS = { robes: 'Robes', manteaux: 'Manteaux', hauts: 'Hauts' };
+    const productsSection = document.getElementById('nouveautes');
+    const sectionEyebrow = document.getElementById('section-eyebrow');
+    const sectionTitle = document.getElementById('section-title');
+    let currentFilter = 'nouveautes';
+    let allProducts = [];
+    let productsLoaded = false;
+
+    function updateFilterUI() {
+      const f = FILTERS[currentFilter];
+      sectionEyebrow.textContent = f.eyebrow;
+      sectionTitle.textContent = f.title;
+      document.querySelectorAll('.filter-link').forEach(link => {
+        const active = link.dataset.filter === currentFilter;
+        link.classList.toggle('bg-nuit', active);
+        link.classList.toggle('text-beige-light', active);
+        link.classList.toggle('border-nuit', active);
+        link.classList.toggle('border-nuit/30', !active);
+        link.classList.toggle('hover:border-nuit', !active);
+        link.setAttribute('aria-current', active ? 'true' : 'false');
+      });
+    }
+
+    function applyHash(scroll) {
+      const name = location.hash.slice(1);
+      const known = Object.hasOwn(FILTERS, name);
+      currentFilter = known ? name : 'nouveautes';
+      updateFilterUI();
+      renderGrid();
+      if (scroll && known) productsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    window.addEventListener('hashchange', () => applyHash(true));
+
+    // Cliquer à nouveau sur le lien de la catégorie déjà affichée ne change pas l'adresse : on remonte quand même
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('a[href^="#"]');
+      if (!link) return;
+      const name = link.getAttribute('href').slice(1);
+      if (Object.hasOwn(FILTERS, name) && location.hash === '#' + name) {
+        e.preventDefault();
+        applyHash(true);
+      }
+    });
+
+    // ---------- Produits depuis la base de données ----------
+    const grid = document.getElementById('product-grid');
+
+    function productCard(p) {
+      const soldOut = p.stock <= 0;
+      const badgeClass = p.badge && p.badge.includes('%')
+        ? 'bg-brun text-beige-light'
+        : 'bg-nuit text-beige-light';
+      const badge = p.badge
+        ? `<span class="absolute top-3 left-3 ${badgeClass} text-xs uppercase tracking-widest px-3 py-1">${esc(p.badge)}</span>`
+        : '';
+      const img = p.image
+        ? `<img src="assets/images/${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" onerror="this.remove()" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 ${soldOut ? 'opacity-50' : ''}">`
+        : '';
+      const oldPrice = p.old_price
+        ? `<span class="text-nuit/50 line-through font-light ml-1">${euro.format(p.old_price)}</span>`
+        : '';
+
+      let button;
+      if (soldOut) {
+        button = '<button disabled class="w-full border border-nuit/30 text-nuit/50 text-xs uppercase tracking-widest px-4 py-3 cursor-not-allowed">Épuisé</button>';
+      } else if (hasVariants(p)) {
+        button = `<a href="/produit/${p.id}" class="block w-full text-center border border-nuit text-xs uppercase tracking-widest px-4 py-3 hover:bg-gradient-to-r hover:from-nuit hover:to-nuit-soft hover:text-beige-light transition">Choisir la taille</a>`;
+      } else {
+        button = `<button data-add="${p.id}" class="w-full border border-nuit text-xs uppercase tracking-widest px-4 py-3 hover:bg-gradient-to-r hover:from-nuit hover:to-nuit-soft hover:text-beige-light transition">Ajouter au panier</button>`;
+      }
+
+      return `
+        <article class="group flex flex-col">
+          <a href="/produit/${p.id}" class="block" aria-label="Voir ${esc(p.name)}">
+            <div class="relative aspect-[3/4] overflow-hidden bg-gradient-to-br from-beige-dark to-brun-light/40">
+              ${img}
+              ${badge}
+            </div>
+          </a>
+          <h3 class="font-serif text-xl mt-4"><a href="/produit/${p.id}" class="hover:text-brun transition">${esc(p.name)}</a></h3>
+          <p class="text-sm text-nuit/70 mt-1" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">${esc(p.description)}</p>
+          <p class="mt-2 font-medium">${euro.format(p.price)} ${oldPrice}</p>
+          <div class="mt-auto pt-3">${button}</div>
+        </article>`;
+    }
+
+    function renderGrid() {
+      if (!productsLoaded) return; // le message « Chargement » reste affiché
+      const category = FILTERS[currentFilter].category;
+      const list = category ? allProducts.filter(p => p.category === category) : allProducts;
+      grid.innerHTML = list.length
+        ? list.map(productCard).join('')
+        : '<p class="col-span-full text-center text-nuit/60">Aucun produit dans cette catégorie pour le moment.</p>';
+    }
+
+    grid.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-add]');
+      if (btn) addToCart(Number(btn.dataset.add));
+    });
+
+    async function loadProducts() {
+      try {
+        const res = await fetch('/api/products');
+        if (!res.ok) throw new Error('Erreur serveur');
+        allProducts = await res.json();
+        productsLoaded = true;
+
+        productsById = new Map(allProducts.map(p => [p.id, p]));
+        reconcileCart();
+        renderCart();
+        renderGrid();
+        if (!searchOverlay.classList.contains('hidden')) renderSearch();
+      } catch (err) {
+        grid.innerHTML = '<p class="col-span-full text-center text-nuit/60">Impossible de charger les produits.</p>';
+        console.error(err);
+      }
+    }
+
+    // ---------- Recherche ----------
+    const searchBtn = document.getElementById('search-btn');
+    const searchOverlay = document.getElementById('search-overlay');
+    const searchInput = document.getElementById('search-input');
+    const searchResults = document.getElementById('search-results');
+    const SEARCH_MAX = 8;
+
+    // Minuscules et sans accents : « Crème » et « creme » sont équivalents
+    function normalize(text) {
+      return String(text ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function searchProducts(query) {
+      const words = normalize(query).split(/\s+/).filter(Boolean);
+      if (words.length === 0) return [];
+
+      const matches = [];
+      for (const p of allProducts) {
+        const colors = (p.variants || []).map(v => v.color);
+        const name = normalize(p.name);
+        const haystack = normalize([p.name, p.description, CATEGORY_LABELS[p.category] || p.category, ...colors].join(' '));
+        if (words.every(w => haystack.includes(w))) {
+          matches.push({ p, inName: words.every(w => name.includes(w)) });
+        }
+      }
+      // Les produits dont le nom correspond passent en premier
+      matches.sort((a, b) => Number(b.inName) - Number(a.inName));
+      return matches.map(m => m.p);
+    }
+
+    function searchItem(p) {
+      const img = p.image
+        ? `<img src="assets/images/${esc(p.image)}" alt="" onerror="this.remove()" class="w-full h-full object-cover">`
+        : '';
+      const soldOut = p.stock <= 0
+        ? '<span class="ml-2 normal-case tracking-normal text-brun">Épuisé</span>'
+        : '';
+      return `
+        <a href="/produit/${p.id}" class="search-item flex items-center gap-4 p-3 rounded-xl hover:bg-beige transition">
+          <div class="w-14 h-[74px] shrink-0 overflow-hidden bg-gradient-to-br from-beige-dark to-brun-light/40">${img}</div>
+          <div class="flex-1 min-w-0">
+            <p class="font-serif text-xl truncate">${esc(p.name)}</p>
+            <p class="text-xs uppercase tracking-widest text-nuit/60">${esc(CATEGORY_LABELS[p.category] || p.category)}${soldOut}</p>
+          </div>
+          <p class="font-medium shrink-0">${euro.format(p.price)}</p>
+        </a>`;
+    }
+
+    function renderSearch() {
+      const query = searchInput.value.trim();
+
+      if (!productsLoaded) {
+        searchResults.innerHTML = '<p class="px-4 py-8 text-center text-sm text-nuit/60">Chargement des produits...</p>';
+        return;
+      }
+      if (!query) {
+        searchResults.innerHTML = '<p class="px-4 py-8 text-center text-sm text-nuit/60">Écris le nom d\'un manteau, une couleur ou une catégorie.</p>';
+        return;
+      }
+
+      const found = searchProducts(query);
+      if (found.length === 0) {
+        searchResults.innerHTML = `<p class="px-4 py-8 text-center text-sm text-nuit/60">Aucun résultat pour « ${esc(query)} ». Essaie un autre mot.</p>`;
+        return;
+      }
+
+      const shown = found.slice(0, SEARCH_MAX);
+      const more = found.length - shown.length;
+      searchResults.innerHTML =
+        shown.map(searchItem).join('') +
+        (more > 0 ? `<p class="px-4 py-3 text-center text-xs uppercase tracking-widest text-nuit/60">+ ${more} autre${more > 1 ? 's' : ''} résultat${more > 1 ? 's' : ''}, précise ta recherche</p>` : '');
+    }
+
+    function setSearch(open) {
+      if (open) {
+        setMenu(false);
+        setCart(false);
+        searchInput.value = '';
+        renderSearch();
+      }
+      searchOverlay.classList.toggle('hidden', !open);
+      document.body.classList.toggle('overflow-hidden', open);
+      if (open) setTimeout(() => searchInput.focus(), 30);
+    }
+
+    searchBtn.addEventListener('click', () => setSearch(true));
+    document.getElementById('search-close').addEventListener('click', () => setSearch(false));
+    searchOverlay.addEventListener('click', (e) => { if (e.target === searchOverlay) setSearch(false); });
+    searchInput.addEventListener('input', renderSearch);
+    searchInput.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter') return;
+      const first = searchResults.querySelector('a.search-item');
+      if (first) window.location.href = first.href;
+    });
+
+    // ---------- Démarrage ----------
+    // Le lien « Voir le panier » de la page produit arrive ici avec ?panier=1
+    const openCartOnLoad = new URLSearchParams(location.search).has('panier');
+
+    renderCart();
+    applyHash(false);
+    updateDeliveryUI();
+    loadWilayas();
+    loadProducts().then(() => {
+      if (openCartOnLoad) {
+        setCart(true);
+        history.replaceState(null, '', location.pathname + location.hash);
+      }
+    });
+  </script>
+
+</body>
+</html>

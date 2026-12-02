@@ -1,0 +1,10 @@
+# Identifiants privés
+.env
+
+# Base de données (commandes et clientes)
+elya.db
+elya.db-shm
+elya.db-wal
+
+# Dépendances (réinstallées avec npm install)
+node_modules/

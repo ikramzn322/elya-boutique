@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Connexion | Admin ÉLYA</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivoire: '#FAF6F1',
+            encre: '#1F1B18',
+            poudre: '#E8C9C1',
+            terracotta: '#B5654A',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+</head>
+
+<body class="bg-ivoire text-encre font-sans antialiased min-h-screen flex items-center justify-center px-4">
+
+  <main class="w-full max-w-sm">
+    <div class="text-center mb-10">
+      <h1 class="font-serif text-4xl tracking-[0.3em] pl-[0.3em]">ÉLYA</h1>
+      <p class="mt-2 text-xs uppercase tracking-[0.3em] text-terracotta">Espace administration</p>
+    </div>
+
+    <form id="login-form" class="bg-white/60 border border-poudre p-8 space-y-6">
+      <div>
+        <label for="email" class="block text-xs uppercase tracking-widest mb-2">Email</label>
+        <input id="email" type="email" required autocomplete="username" autofocus
+          class="w-full bg-ivoire border border-encre/30 px-4 py-3 text-sm focus:outline-none focus:border-terracotta">
+      </div>
+
+      <div>
+        <label for="password" class="block text-xs uppercase tracking-widest mb-2">Mot de passe</label>
+        <input id="password" type="password" required autocomplete="current-password"
+          class="w-full bg-ivoire border border-encre/30 px-4 py-3 text-sm focus:outline-none focus:border-terracotta">
+      </div>
+
+      <p id="error" class="hidden text-sm text-terracotta" role="alert"></p>
+
+      <button id="submit-btn" type="submit"
+        class="w-full bg-terracotta text-ivoire text-sm uppercase tracking-widest px-8 py-4 hover:bg-encre transition disabled:opacity-60">
+        Se connecter
+      </button>
+    </form>
+
+    <p class="mt-6 text-center text-xs text-encre/50">
+      <a href="/" class="hover:text-terracotta transition">← Retour à la boutique</a>
+    </p>
+  </main>
+
+  <script>
+    const form = document.getElementById('login-form');
+    const errorBox = document.getElementById('error');
+    const btn = document.getElementById('submit-btn');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorBox.classList.add('hidden');
+      btn.disabled = true;
+
+      try {
+        const res = await fetch('/api/admin/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: document.getElementById('email').value,
+            password: document.getElementById('password').value,
+          }),
+        });
+        const data = await res.json();
+
+        if (res.ok) {
+          window.location.href = '/admin';
+        } else {
+          errorBox.textContent = data.error || 'Erreur de connexion';
+          errorBox.classList.remove('hidden');
+        }
+      } catch (err) {
+        errorBox.textContent = 'Impossible de joindre le serveur';
+        errorBox.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+
+</body>
+</html>

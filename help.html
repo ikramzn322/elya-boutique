@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aide | ÉLYA</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            nuit:  { DEFAULT: '#16213E', deep: '#0B1226', soft: '#24345C' },
+            brun:  { DEFAULT: '#7A5236', dark: '#4E3322', light: '#B5865F' },
+            beige: { DEFAULT: '#EFE5D3', light: '#F8F2E8', dark: '#D9C7A9' },
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+</head>
+
+<body class="bg-nuit-deep text-nuit font-sans antialiased">
+
+  <!-- ============ FOND ============ -->
+  <div class="fixed inset-0 bg-gradient-to-br from-nuit-deep via-nuit to-brun-dark" aria-hidden="true"></div>
+
+  <!-- ============ BARRE DU HAUT ============ -->
+  <header class="fixed top-0 inset-x-0 z-20 text-beige-light bg-gradient-to-b from-nuit-deep/70 to-transparent">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 grid grid-cols-3 items-center">
+      <a href="/" class="justify-self-start text-xs sm:text-sm uppercase tracking-widest hover:text-brun-light transition">
+        ← <span class="hidden sm:inline">La boutique</span><span class="sm:hidden">Retour</span>
+      </a>
+
+      <a href="/" class="justify-self-center font-serif text-3xl tracking-[0.3em] pl-[0.3em]" aria-label="ÉLYA, retour à l'accueil">ÉLYA</a>
+
+      <a href="/?panier=1" class="justify-self-end relative p-2 -mr-2 hover:text-brun-light transition" aria-label="Voir le panier">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l-1 13H7L6 7Zm3 0a3 3 0 0 1 6 0"/>
+        </svg>
+        <span id="cart-count" class="hidden absolute top-0 right-[-4px] min-w-[18px] h-[18px] px-1 rounded-full bg-brun-light text-nuit-deep text-[10px] leading-[18px] text-center font-medium">0</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- ============ CARTE ============ -->
+  <main class="relative z-10 px-4 pt-24 pb-10">
+    <article class="max-w-3xl mx-auto bg-beige rounded-3xl shadow-2xl p-6 sm:p-10">
+
+      <!-- Menu des pages d'aide -->
+      <nav class="flex flex-wrap gap-2 mb-8" aria-label="Pages d'aide">
+        <a href="/aide/livraison" data-page="livraison" class="help-link text-xs uppercase tracking-widest px-4 py-2 rounded-full border transition">Livraison</a>
+        <a href="/aide/retours" data-page="retours" class="help-link text-xs uppercase tracking-widest px-4 py-2 rounded-full border transition">Retours et échanges</a>
+        <a href="/aide/tailles" data-page="tailles" class="help-link text-xs uppercase tracking-widest px-4 py-2 rounded-full border transition">Guide des tailles</a>
+        <a href="/aide/contact" data-page="contact" class="help-link text-xs uppercase tracking-widest px-4 py-2 rounded-full border transition">Contact</a>
+      </nav>
+
+      <!-- ===== Livraison ===== -->
+      <section id="page-livraison" class="help-page hidden">
+        <h1 class="font-serif text-4xl sm:text-5xl leading-tight">Livraison</h1>
+        <p class="mt-4 text-nuit/80 leading-relaxed">
+          Choisis ta wilaya et ta commune au moment de la commande, puis le mode de livraison qui te convient.
+        </p>
+
+        <div class="grid sm:grid-cols-2 gap-4 mt-8">
+          <div class="rounded-2xl bg-beige-light border border-beige-dark p-5">
+            <h2 class="font-serif text-2xl">À domicile</h2>
+            <p class="mt-2 text-sm text-nuit/80 leading-relaxed">Le colis est livré directement à l'adresse que tu indiques.</p>
+          </div>
+          <div class="rounded-2xl bg-beige-light border border-beige-dark p-5">
+            <h2 class="font-serif text-2xl">Au bureau de livraison</h2>
+            <p class="mt-2 text-sm text-nuit/80 leading-relaxed">Tu récupères ton colis au bureau de livraison de ta wilaya. Nous t'appelons pour confirmer le bureau.</p>
+          </div>
+        </div>
+
+        <h2 class="font-serif text-3xl mt-10 mb-4">Comment ça se passe</h2>
+        <ol class="space-y-4">
+          <li class="flex gap-4">
+            <span class="w-8 h-8 rounded-full bg-nuit text-beige-light text-sm flex items-center justify-center shrink-0">1</span>
+            <p class="text-sm text-nuit/80 leading-relaxed pt-1">Tu passes ta commande sur le site, avec ton numéro de mobile.</p>
+          </li>
+          <li class="flex gap-4">
+            <span class="w-8 h-8 rounded-full bg-nuit text-beige-light text-sm flex items-center justify-center shrink-0">2</span>
+            <p class="text-sm text-nuit/80 leading-relaxed pt-1">Nous t'appelons pour confirmer ta commande, ta taille et ton mode de livraison.</p>
+          </li>
+          <li class="flex gap-4">
+            <span class="w-8 h-8 rounded-full bg-nuit text-beige-light text-sm flex items-center justify-center shrink-0">3</span>
+            <p class="text-sm text-nuit/80 leading-relaxed pt-1">Ta commande est expédiée, puis livrée selon le mode choisi.</p>
+          </li>
+        </ol>
+
+        <!-- À COMPLÉTER : ajoute ici tes frais et tes délais de livraison (par wilaya, par exemple). -->
+        <p class="mt-8 text-sm text-nuit/80 leading-relaxed border-t border-beige-dark pt-6">
+          Les frais et le délai de livraison dépendent de ta wilaya. Nous te les indiquons lors de l'appel de confirmation, avant l'expédition.
+        </p>
+      </section>
+
+      <!-- ===== Retours et échanges ===== -->
+      <section id="page-retours" class="help-page hidden">
+        <h1 class="font-serif text-4xl sm:text-5xl leading-tight">Retours et échanges</h1>
+        <p class="mt-4 text-nuit/80 leading-relaxed">
+          Une taille qui ne convient pas, un doute sur ton colis ? Contacte-nous, nous trouverons une solution.
+        </p>
+
+        <h2 class="font-serif text-3xl mt-10 mb-4">À la réception</h2>
+        <p class="text-sm text-nuit/80 leading-relaxed">
+          Vérifie ton colis et ton manteau dès que tu le reçois. Si quelque chose ne va pas, préviens-nous le plus vite possible.
+        </p>
+
+        <h2 class="font-serif text-3xl mt-10 mb-4">Pour demander un échange ou un retour</h2>
+        <ol class="space-y-4">
+          <li class="flex gap-4">
+            <span class="w-8 h-8 rounded-full bg-nuit text-beige-light text-sm flex items-center justify-center shrink-0">1</span>
+            <p class="text-sm text-nuit/80 leading-relaxed pt-1">Contacte-nous (voir la page <a href="/aide/contact" class="underline hover:text-brun transition">Contact</a>) en indiquant le <strong class="font-medium">numéro de ta commande</strong>, affiché quand tu l'as passée.</p>
+          </li>
+          <li class="flex gap-4">
+            <span class="w-8 h-8 rounded-full bg-nuit text-beige-light text-sm flex items-center justify-center shrink-0">2</span>
+            <p class="text-sm text-nuit/80 leading-relaxed pt-1">Dis-nous quel article est concerné et pourquoi (taille, couleur, défaut).</p>
+          </li>
+          <li class="flex gap-4">
+            <span class="w-8 h-8 rounded-full bg-nuit text-beige-light text-sm flex items-center justify-center shrink-0">3</span>
+            <p class="text-sm text-nuit/80 leading-relaxed pt-1">Nous t'expliquons la marche à suivre pour ton échange ou ton retour.</p>
+          </li>
+        </ol>
+
+        <!-- À COMPLÉTER : ajoute ici ton délai de retour et tes conditions (article non porté, étiquettes, frais de retour...). -->
+        <p class="mt-8 text-sm text-nuit/80 leading-relaxed border-t border-beige-dark pt-6">
+          Avant de commander, pense à consulter notre <a href="/aide/tailles" class="underline hover:text-brun transition">guide des tailles</a> pour choisir la bonne taille.
+        </p>
+      </section>
+
+      <!-- ===== Guide des tailles ===== -->
+      <section id="page-tailles" class="help-page hidden">
+        <h1 class="font-serif text-4xl sm:text-5xl leading-tight">Guide des tailles</h1>
+        <p class="mt-4 text-nuit/80 leading-relaxed">
+          Nos manteaux sont disponibles du S au XXL. Mesures en centimètres, données à titre indicatif.
+        </p>
+
+        <!-- À VÉRIFIER : adapte ces mesures à celles de tes manteaux. -->
+        <div class="mt-8 overflow-x-auto rounded-2xl border border-beige-dark">
+          <table class="w-full text-sm text-center">
+            <thead class="bg-nuit text-beige-light text-xs uppercase tracking-widest">
+              <tr>
+                <th class="px-4 py-3 font-medium">Taille</th>
+                <th class="px-4 py-3 font-medium">Poitrine</th>
+                <th class="px-4 py-3 font-medium">Taille (ventre)</th>
+                <th class="px-4 py-3 font-medium">Hanches</th>
+              </tr>
+            </thead>
+            <tbody class="bg-beige-light">
+              <tr class="border-t border-beige-dark"><td class="px-4 py-3 font-medium">S</td><td class="px-4 py-3">84 – 88</td><td class="px-4 py-3">66 – 70</td><td class="px-4 py-3">90 – 94</td></tr>
+              <tr class="border-t border-beige-dark"><td class="px-4 py-3 font-medium">M</td><td class="px-4 py-3">90 – 94</td><td class="px-4 py-3">72 – 76</td><td class="px-4 py-3">96 – 100</td></tr>
+              <tr class="border-t border-beige-dark"><td class="px-4 py-3 font-medium">L</td><td class="px-4 py-3">96 – 100</td><td class="px-4 py-3">78 – 82</td><td class="px-4 py-3">102 – 106</td></tr>
+              <tr class="border-t border-beige-dark"><td class="px-4 py-3 font-medium">XL</td><td class="px-4 py-3">102 – 106</td><td class="px-4 py-3">84 – 88</td><td class="px-4 py-3">108 – 112</td></tr>
+              <tr class="border-t border-beige-dark"><td class="px-4 py-3 font-medium">XXL</td><td class="px-4 py-3">108 – 112</td><td class="px-4 py-3">90 – 94</td><td class="px-4 py-3">114 – 118</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 class="font-serif text-3xl mt-10 mb-4">Comment te mesurer</h2>
+        <ul class="space-y-3 text-sm text-nuit/80 leading-relaxed">
+          <li><strong class="font-medium text-nuit">Poitrine :</strong> fais le tour de la partie la plus forte, mètre à l'horizontale.</li>
+          <li><strong class="font-medium text-nuit">Taille (ventre) :</strong> mesure la partie la plus fine du buste, au-dessus du nombril.</li>
+          <li><strong class="font-medium text-nuit">Hanches :</strong> fais le tour de la partie la plus forte des hanches.</li>
+        </ul>
+
+        <p class="mt-8 text-sm text-nuit/80 leading-relaxed border-t border-beige-dark pt-6">
+          <strong class="font-medium text-nuit">Un conseil :</strong> un manteau se porte souvent sur un pull. Si tu hésites entre deux tailles, choisis la plus grande. Un doute ? <a href="/aide/contact" class="underline hover:text-brun transition">Écris-nous</a>, nous te conseillons.
+        </p>
+      </section>
+
+      <!-- ===== Contact ===== -->
+      <section id="page-contact" class="help-page hidden">
+        <h1 class="font-serif text-4xl sm:text-5xl leading-tight">Contact</h1>
+        <p class="mt-4 text-nuit/80 leading-relaxed">
+          Une question sur un manteau, une taille ou ta commande ? Écris-nous, nous te répondons avec plaisir.
+        </p>
+        <div id="contact-list" class="mt-8 space-y-3"></div>
+      </section>
+
+    </article>
+  </main>
+
+  <script>
+    // ============================================================
+    // À COMPLÉTER : tes coordonnées. Laisse '' pour ne pas afficher une ligne.
+    // ============================================================
+    const CONTACT = {
+      phone: '',      // exemple : '0555 12 34 56'
+      whatsapp: '',   // exemple : '0555 12 34 56' (même numéro ou un autre)
+      email: '',      // exemple : 'contact@elya.dz'
+      instagram: '',  // exemple : 'elya.officiel' (sans le @)
+      hours: '',      // exemple : 'Tous les jours de 9h à 18h'
+    };
+
+    function esc(value) {
+      return String(value ?? '').replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    // ---------- Page affichée ----------
+    const PAGES = {
+      livraison: 'Livraison',
+      retours: 'Retours et échanges',
+      tailles: 'Guide des tailles',
+      contact: 'Contact',
+    };
+
+    const slug = location.pathname.split('/').filter(Boolean).pop();
+    const current = Object.hasOwn(PAGES, slug) ? slug : 'livraison';
+
+    document.title = PAGES[current] + ' | ÉLYA';
+    document.querySelectorAll('.help-page').forEach(section => {
+      section.classList.toggle('hidden', section.id !== 'page-' + current);
+    });
+    document.querySelectorAll('.help-link').forEach(link => {
+      const active = link.dataset.page === current;
+      link.classList.toggle('bg-nuit', active);
+      link.classList.toggle('text-beige-light', active);
+      link.classList.toggle('border-nuit', active);
+      link.classList.toggle('border-nuit/30', !active);
+      link.classList.toggle('hover:border-nuit', !active);
+      link.setAttribute('aria-current', active ? 'page' : 'false');
+    });
+
+    // ---------- Contact ----------
+    function contactRow(label, content) {
+      return `
+        <div class="rounded-2xl bg-beige-light border border-beige-dark px-5 py-4">
+          <p class="text-[11px] uppercase tracking-[0.25em] text-brun">${esc(label)}</p>
+          <p class="mt-1 text-base">${content}</p>
+        </div>`;
+    }
+
+    (function renderContact() {
+      const rows = [];
+
+      if (CONTACT.phone) {
+        const tel = CONTACT.phone.replace(/[^\d+]/g, '');
+        rows.push(contactRow('Téléphone', `<a href="tel:${esc(tel)}" class="hover:text-brun hover:underline transition">${esc(CONTACT.phone)}</a>`));
+      }
+      if (CONTACT.whatsapp) {
+        // 0555123456 -> 213555123456
+        let digits = CONTACT.whatsapp.replace(/\D/g, '');
+        if (digits.startsWith('00')) digits = digits.slice(2);
+        else if (digits.startsWith('0')) digits = '213' + digits.slice(1);
+        rows.push(contactRow('WhatsApp', `<a href="https://wa.me/${esc(digits)}" target="_blank" rel="noopener" class="hover:text-brun hover:underline transition">${esc(CONTACT.whatsapp)}</a>`));
+      }
+      if (CONTACT.email) {
+        rows.push(contactRow('Email', `<a href="mailto:${esc(CONTACT.email)}" class="hover:text-brun hover:underline transition">${esc(CONTACT.email)}</a>`));
+      }
+      if (CONTACT.instagram) {
+        const handle = CONTACT.instagram.replace(/^@/, '');
+        rows.push(contactRow('Instagram', `<a href="https://instagram.com/${encodeURIComponent(handle)}" target="_blank" rel="noopener" class="hover:text-brun hover:underline transition">@${esc(handle)}</a>`));
+      }
+      if (CONTACT.hours) {
+        rows.push(contactRow('Horaires', esc(CONTACT.hours)));
+      }
+
+      document.getElementById('contact-list').innerHTML = rows.length
+        ? rows.join('')
+        : `<div class="rounded-2xl bg-beige-light border border-beige-dark px-5 py-4 text-sm text-nuit/80 leading-relaxed">
+             Nos coordonnées arrivent bientôt. En attendant, nous t'appelons après chaque commande pour la confirmer : tu pourras alors nous poser toutes tes questions.
+           </div>`;
+    })();
+
+    // ---------- Compteur du panier ----------
+    (function updateCartCount() {
+      try {
+        const cart = JSON.parse(localStorage.getItem('elya_cart')) || [];
+        const count = cart.reduce((sum, i) => sum + (Number(i.qty) || 0), 0);
+        const badge = document.getElementById('cart-count');
+        badge.textContent = count;
+        badge.classList.toggle('hidden', count === 0);
+      } catch {}
+    })();
+  </script>
+
+</body>
+</html>

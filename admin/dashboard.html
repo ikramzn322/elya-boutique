@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Tableau de bord | Admin ÉLYA</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivoire: '#FAF6F1',
+            encre: '#1F1B18',
+            poudre: '#E8C9C1',
+            terracotta: '#B5654A',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+</head>
+
+<body class="bg-ivoire text-encre font-sans antialiased min-h-screen lg:flex">
+
+  <!-- ============ MENU LATÉRAL ============ -->
+  <aside class="bg-encre text-ivoire lg:w-64 lg:min-h-screen lg:fixed lg:inset-y-0 flex flex-col">
+
+    <div class="px-6 py-5 lg:py-8 flex items-center justify-between lg:block">
+      <div>
+        <a href="/admin" class="font-serif text-2xl lg:text-3xl tracking-[0.3em]">ÉLYA</a>
+        <p class="hidden lg:block mt-1 text-[10px] uppercase tracking-[0.3em] text-poudre">Administration</p>
+      </div>
+      <button id="logout-btn-mobile" class="lg:hidden text-xs uppercase tracking-widest text-poudre">Déconnexion</button>
+    </div>
+
+    <nav class="px-3 pb-3 lg:px-4 lg:pb-0 flex lg:flex-col gap-1 overflow-x-auto text-sm" aria-label="Navigation admin">
+      <a href="#produits" data-tab="produits" class="tab-link whitespace-nowrap px-4 py-3 hover:bg-ivoire/10 transition">Produits</a>
+      <a href="#commandes" data-tab="commandes" class="tab-link whitespace-nowrap px-4 py-3 hover:bg-ivoire/10 transition">Commandes</a>
+      <a href="#statistiques" data-tab="statistiques" class="tab-link whitespace-nowrap px-4 py-3 hover:bg-ivoire/10 transition">Statistiques</a>
+    </nav>
+
+    <div class="hidden lg:block mt-auto p-4 border-t border-ivoire/15 text-sm">
+      <a href="/" target="_blank" class="block px-4 py-2 text-ivoire/70 hover:text-poudre transition">Voir la boutique ↗</a>
+      <button id="logout-btn" class="w-full text-left px-4 py-2 text-ivoire/70 hover:text-poudre transition">Déconnexion</button>
+    </div>
+  </aside>
+
+  <!-- ============ CONTENU ============ -->
+  <main class="flex-1 lg:ml-64 p-4 sm:p-6 lg:p-10 min-w-0">
+
+    <!-- ----- Produits ----- -->
+    <section id="tab-produits" class="tab-panel hidden">
+      <div class="flex items-center justify-between gap-4 mb-6">
+        <h1 class="font-serif text-4xl">Produits</h1>
+        <button id="add-btn" class="bg-terracotta text-ivoire text-xs uppercase tracking-widest px-5 py-3 hover:bg-encre transition">
+          + Ajouter
+        </button>
+      </div>
+      <div id="products-list" class="space-y-3">
+        <p class="text-encre/60">Chargement...</p>
+      </div>
+    </section>
+
+    <!-- ----- Commandes ----- -->
+    <section id="tab-commandes" class="tab-panel hidden">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+        <h1 class="font-serif text-4xl">Commandes</h1>
+        <div class="flex flex-wrap gap-3">
+          <button id="copy-emails" disabled class="border border-encre text-xs uppercase tracking-widest px-5 py-3 hover:bg-encre hover:text-ivoire transition disabled:opacity-40 disabled:cursor-not-allowed">
+            Copier les emails
+          </button>
+          <button id="refresh-orders" class="border border-encre text-xs uppercase tracking-widest px-5 py-3 hover:bg-encre hover:text-ivoire transition">
+            Actualiser
+          </button>
+        </div>
+      </div>
+      <p id="copy-note" class="hidden text-sm text-terracotta mb-4" role="status"></p>
+      <div id="orders-list" class="space-y-4">
+        <p class="text-encre/60">Chargement...</p>
+      </div>
+    </section>
+
+    <!-- ----- Statistiques ----- -->
+    <section id="tab-statistiques" class="tab-panel hidden">
+      <div class="flex items-center justify-between gap-4 mb-6">
+        <h1 class="font-serif text-4xl">Statistiques</h1>
+        <button id="refresh-stats" class="border border-encre text-xs uppercase tracking-widest px-5 py-3 hover:bg-encre hover:text-ivoire transition">
+          Actualiser
+        </button>
+      </div>
+      <div id="stats-content">
+        <p class="text-encre/60">Chargement...</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FORMULAIRE PRODUIT (fenêtre) ============ -->
+  <div id="modal" class="hidden fixed inset-0 z-50 bg-encre/60 flex justify-center p-4 overflow-y-auto">
+    <form id="product-form" class="bg-ivoire w-full max-w-xl p-6 sm:p-8 space-y-4 my-auto">
+      <h2 id="modal-title" class="font-serif text-3xl">Ajouter un produit</h2>
+
+      <div>
+        <label for="f-name" class="block text-xs uppercase tracking-widest mb-1">Nom *</label>
+        <input id="f-name" type="text" required maxlength="100" class="w-full bg-white border border-encre/30 px-3 py-2 text-sm focus:outline-none focus:border-terracotta">
+      </div>
+
+      <div>
+        <label for="f-description" class="block text-xs uppercase tracking-widest mb-1">Description complète</label>
+        <textarea id="f-description" rows="5" maxlength="2000" class="w-full bg-white border border-encre/30 px-3 py-2 text-sm focus:outline-none focus:border-terracotta"></textarea>
+        <p class="text-xs text-encre/60 mt-1">Affichée en entier sur la page du produit (2000 caractères maximum).</p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label for="f-price" class="block text-xs uppercase tracking-widest mb-1">Prix (DA) *</label>
+          <input id="f-price" type="number" step="1" min="0" required class="w-full bg-white border border-encre/30 px-3 py-2 text-sm focus:outline-none focus:border-terracotta">
+        </div>
+        <div>
+          <label for="f-old-price" class="block text-xs uppercase tracking-widest mb-1">Ancien prix (DA)</label>
+          <input id="f-old-price" type="number" step="1" min="0" class="w-full bg-white border border-encre/30 px-3 py-2 text-sm focus:outline-none focus:border-terracotta">
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label for="f-category" class="block text-xs uppercase tracking-widest mb-1">Catégorie *</label>
+          <select id="f-category" required class="w-full bg-white border border-encre/30 px-3 py-2 text-sm focus:outline-none focus:border-terracotta">
+            <option value="robes">Robes</option>
+            <option value="manteaux">Manteaux</option>
+            <option value="hauts">Hauts</option>
+          </select>
+        </div>
+        <div>
+          <label for="f-stock" class="block text-xs uppercase tracking-widest mb-1">Stock total *</label>
+          <input id="f-stock" type="number" step="1" min="0" required value="0" class="w-full bg-white border border-encre/30 px-3 py-2 text-sm focus:outline-none focus:border-terracotta disabled:opacity-60 disabled:bg-encre/5">
+          <p id="stock-hint" class="hidden text-xs text-encre/60 mt-1">Calculé avec les tailles.</p>
+        </div>
+      </div>
+
+      <!-- Couleurs et tailles -->
+      <div>
+        <div class="flex items-center justify-between gap-3 mb-1">
+          <span class="block text-xs uppercase tracking-widest">Couleurs et tailles</span>
+          <button type="button" id="add-color-btn" class="border border-encre text-xs uppercase tracking-widest px-3 py-2 hover:bg-encre hover:text-ivoire transition">
+            + Couleur
+          </button>
+        </div>
+        <p class="text-xs text-encre/60 mb-3">
+          Pour chaque couleur, indique le stock de chaque taille. Laisse vide si la taille n'existe pas, mets 0 si elle est épuisée.
+        </p>
+        <div id="variants-list" class="space-y-3"></div>
+      </div>
+
+      <div>
+        <label for="f-badge" class="block text-xs uppercase tracking-widest mb-1">Badge</label>
+        <input id="f-badge" type="text" maxlength="30" placeholder="Nouveau, -20%..." class="w-full bg-white border border-encre/30 px-3 py-2 text-sm focus:outline-none focus:border-terracotta">
+      </div>
+
+      <div>
+        <label for="f-photo" class="block text-xs uppercase tracking-widest mb-1">Photo</label>
+        <div class="flex items-center gap-4">
+          <div id="photo-preview" class="w-20 h-[106px] bg-poudre/50 shrink-0 overflow-hidden"></div>
+          <div class="space-y-2 min-w-0">
+            <input id="f-photo" type="file" accept="image/jpeg,image/png,image/webp" class="text-sm w-full">
+            <p class="text-xs text-encre/60">JPG, PNG ou WebP, 5 Mo maximum.</p>
+            <p id="photo-status" class="text-xs text-terracotta"></p>
+          </div>
+        </div>
+        <input id="f-image" type="hidden">
+      </div>
+
+      <label class="flex items-center gap-2 text-sm">
+        <input id="f-active" type="checkbox" checked class="accent-terracotta w-4 h-4">
+        Visible sur la boutique
+      </label>
+
+      <p id="form-error" class="hidden text-sm text-terracotta" role="alert"></p>
+
+      <div class="flex gap-3 pt-2">
+        <button type="submit" id="save-btn" class="flex-1 bg-terracotta text-ivoire text-xs uppercase tracking-widest px-5 py-3 hover:bg-encre transition disabled:opacity-60">
+          Enregistrer
+        </button>
+        <button type="button" id="cancel-btn" class="flex-1 border border-encre text-xs uppercase tracking-widest px-5 py-3 hover:bg-encre hover:text-ivoire transition">
+          Annuler
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    // ---------- Utilitaires ----------
+    // Prix en dinars algériens : sans décimales, ex. « 8 900 DA »
+    const dzd = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 });
+    const euro = { format: (n) => dzd.format(Math.round(n)) + '\u00A0DA' };
+
+    function esc(value) {
+      return String(value ?? '').replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    async function api(url, options) {
+      const res = await fetch(url, options);
+      if (res.status === 401) {
+        window.location.href = '/admin/login';
+        throw new Error('Non connecté');
+      }
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Erreur');
+      return data;
+    }
+
+    // ---------- Déconnexion ----------
+    async function logout() {
+      await fetch('/api/admin/logout', { method: 'POST' });
+      window.location.href = '/admin/login';
+    }
+    document.getElementById('logout-btn').addEventListener('click', logout);
+    document.getElementById('logout-btn-mobile').addEventListener('click', logout);
+
+    // ---------- Produits : liste ----------
+    const list = document.getElementById('products-list');
+    let products = [];
+    let editingId = null;
+
+    function productRow(p) {
+      const img = p.image
+        ? `<img src="/assets/images/${esc(p.image)}" alt="" onerror="this.remove()" class="w-full h-full object-cover">`
+        : '';
+      const hidden = p.active ? '' : '<span class="ml-2 text-[10px] uppercase tracking-widest bg-encre/10 px-2 py-0.5">Masqué</span>';
+      const lowStock = p.stock <= 5 ? 'text-terracotta font-medium' : 'text-encre/70';
+
+      const colors = [...new Set((p.variants || []).map(v => v.color))];
+      const colorsLine = colors.length
+        ? `<p class="text-xs text-encre/60 mt-1 truncate">${esc(colors.join(', '))}</p>`
+        : '';
+
+      return `
+        <article class="bg-white/60 border border-poudre p-3 sm:p-4 flex items-center gap-4">
+          <div class="w-14 h-[74px] bg-poudre/50 shrink-0 overflow-hidden">${img}</div>
+          <div class="flex-1 min-w-0">
+            <h3 class="font-serif text-xl truncate">
+              <span class="inline-block align-middle mr-2 text-[11px] font-sans font-medium tracking-widest bg-encre text-ivoire px-2 py-0.5 rounded-full" title="Numéro d'identification du produit">ID ${p.id}</span>${esc(p.name)}${hidden}
+            </h3>
+            <p class="text-xs uppercase tracking-widest text-encre/60">${esc(p.category)}</p>
+            <p class="text-sm mt-1">
+              <span class="font-medium">${euro.format(p.price)}</span>
+              <span class="${lowStock} ml-3">Stock : ${p.stock}</span>
+            </p>
+            ${colorsLine}
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2 shrink-0">
+            <button data-action="edit" data-id="${p.id}" class="border border-encre text-xs uppercase tracking-widest px-3 py-2 hover:bg-encre hover:text-ivoire transition">Modifier</button>
+            <button data-action="delete" data-id="${p.id}" class="border border-terracotta text-terracotta text-xs uppercase tracking-widest px-3 py-2 hover:bg-terracotta hover:text-ivoire transition">Supprimer</button>
+          </div>
+        </article>`;
+    }
+
+    async function loadProducts() {
+      try {
+        products = await api('/api/admin/products');
+        list.innerHTML = products.length
+          ? products.map(productRow).join('')
+          : '<p class="text-encre/60">Aucun produit. Clique sur « + Ajouter ».</p>';
+      } catch (err) {
+        list.innerHTML = `<p class="text-terracotta">${esc(err.message)}</p>`;
+      }
+    }
+
+    // ---------- Produits : formulaire ----------
+    const modal = document.getElementById('modal');
+    const form = document.getElementById('product-form');
+    const formError = document.getElementById('form-error');
+    const saveBtn = document.getElementById('save-btn');
+
+    function openForm(product) {
+      editingId = product ? product.id : null;
+      document.getElementById('modal-title').textContent = product ? 'Modifier le produit' : 'Ajouter un produit';
+      document.getElementById('f-name').value = product?.name ?? '';
+      document.getElementById('f-description').value = product?.description ?? '';
+      document.getElementById('f-price').value = product?.price ?? '';
+      document.getElementById('f-old-price').value = product?.old_price ?? '';
+      document.getElementById('f-category').value = product?.category ?? 'manteaux';
+      document.getElementById('f-stock').value = product?.stock ?? 0;
+      document.getElementById('f-badge').value = product?.badge ?? '';
+      document.getElementById('f-image').value = product?.image ?? '';
+      resetPhoto();
+      loadVariants(product?.variants || []);
+      document.getElementById('f-active').checked = product ? !!product.active : true;
+      formError.classList.add('hidden');
+      modal.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+      document.getElementById('f-name').focus();
+    }
+
+    function closeForm() {
+      modal.classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    // ---------- Couleurs et tailles ----------
+    const SIZES = ['S', 'M', 'L', 'XL', 'XXL'];
+    const variantsList = document.getElementById('variants-list');
+    const stockInput = document.getElementById('f-stock');
+    const stockHint = document.getElementById('stock-hint');
+
+    function colorBlockHtml(color, stocks) {
+      const cells = SIZES.map(size => `
+        <label class="block text-center">
+          <span class="block text-xs font-medium mb-1">${size}</span>
+          <input type="number" min="0" step="1" data-size="${size}" value="${esc(stocks[size] ?? '')}" placeholder="–"
+            class="w-full bg-white border border-encre/30 px-1 py-2 text-sm text-center focus:outline-none focus:border-terracotta">
+        </label>`).join('');
+
+      return `
+        <div class="color-block border border-poudre bg-white/60 p-3">
+          <div class="flex items-center gap-3 mb-3">
+            <input type="text" maxlength="30" data-color value="${esc(color)}" placeholder="Couleur (ex. Bleu nuit)"
+              class="flex-1 min-w-0 bg-white border border-encre/30 px-3 py-2 text-sm focus:outline-none focus:border-terracotta">
+            <button type="button" data-remove-color class="text-xs uppercase tracking-widest text-terracotta hover:underline shrink-0">Retirer</button>
+          </div>
+          <div class="grid grid-cols-5 gap-2">${cells}</div>
+        </div>`;
+    }
+
+    function addColorBlock(color = '', stocks = {}) {
+      variantsList.insertAdjacentHTML('beforeend', colorBlockHtml(color, stocks));
+    }
+
+    // Remplit la section à partir des variantes d'un produit (groupées par couleur)
+    function loadVariants(variants) {
+      variantsList.innerHTML = '';
+      const groups = new Map();
+      for (const v of variants) {
+        if (!groups.has(v.color)) groups.set(v.color, {});
+        groups.get(v.color)[v.size] = v.stock;
+      }
+      for (const [color, stocks] of groups) addColorBlock(color, stocks);
+      updateStockField();
+    }
+
+    // Si des tailles sont saisies, le stock total est calculé automatiquement
+    function updateStockField() {
+      let sum = 0;
+      let hasSizes = false;
+      variantsList.querySelectorAll('input[data-size]').forEach(input => {
+        if (input.value !== '') {
+          hasSizes = true;
+          sum += Number.parseInt(input.value, 10) || 0;
+        }
+      });
+      stockInput.disabled = hasSizes;
+      stockHint.classList.toggle('hidden', !hasSizes);
+      if (hasSizes) stockInput.value = sum;
+    }
+
+    // Lit la section et construit la liste envoyée au serveur
+    function collectVariants() {
+      const variants = [];
+      for (const block of variantsList.querySelectorAll('.color-block')) {
+        const color = block.querySelector('[data-color]').value.trim();
+        const sizes = [];
+        block.querySelectorAll('input[data-size]').forEach(input => {
+          if (input.value !== '') sizes.push({ size: input.dataset.size, stock: input.value });
+        });
+
+        if (!color && sizes.length === 0) continue; // bloc vide : ignoré
+        if (!color) throw new Error('Indique le nom de chaque couleur.');
+        if (sizes.length === 0) throw new Error(`Ajoute au moins une taille pour la couleur « ${color} ».`);
+
+        for (const s of sizes) variants.push({ color, size: s.size, stock: s.stock });
+      }
+      return variants;
+    }
+
+    document.getElementById('add-color-btn').addEventListener('click', () => {
+      addColorBlock();
+      const last = variantsList.lastElementChild;
+      if (last) last.querySelector('[data-color]').focus();
+    });
+
+    variantsList.addEventListener('input', updateStockField);
+
+    variantsList.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-remove-color]');
+      if (!btn) return;
+      btn.closest('.color-block').remove();
+      updateStockField();
+    });
+
+    // ---------- Photo : aperçu et envoi ----------
+    const photoInput = document.getElementById('f-photo');
+    const photoPreview = document.getElementById('photo-preview');
+    const photoStatus = document.getElementById('photo-status');
+    const imageField = document.getElementById('f-image');
+
+    function showPreview() {
+      photoPreview.innerHTML = imageField.value
+        ? `<img src="/assets/images/${esc(imageField.value)}" alt="" onerror="this.remove()" class="w-full h-full object-cover">`
+        : '';
+    }
+
+    function resetPhoto() {
+      photoInput.value = '';
+      photoStatus.textContent = '';
+      showPreview();
+    }
+
+    photoInput.addEventListener('change', async () => {
+      const file = photoInput.files[0];
+      if (!file) return;
+
+      if (file.size > 5 * 1024 * 1024) {
+        photoStatus.textContent = 'Image trop lourde (5 Mo maximum)';
+        photoInput.value = '';
+        return;
+      }
+
+      photoStatus.textContent = 'Envoi en cours...';
+      saveBtn.disabled = true;
+
+      try {
+        const res = await fetch('/api/admin/upload', {
+          method: 'POST',
+          headers: { 'Content-Type': file.type },
+          body: file,
+        });
+        if (res.status === 401) { window.location.href = '/admin/login'; return; }
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Erreur');
+
+        imageField.value = data.filename;
+        showPreview();
+        photoStatus.textContent = '';
+      } catch (err) {
+        photoStatus.textContent = err.message;
+      } finally {
+        saveBtn.disabled = false;
+      }
+    });
+
+    document.getElementById('add-btn').addEventListener('click', () => openForm(null));
+    document.getElementById('cancel-btn').addEventListener('click', closeForm);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeForm(); });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      formError.classList.add('hidden');
+
+      let variants;
+      try {
+        variants = collectVariants();
+      } catch (err) {
+        formError.textContent = err.message;
+        formError.classList.remove('hidden');
+        return;
+      }
+
+      saveBtn.disabled = true;
+
+      const body = {
+        name: document.getElementById('f-name').value,
+        description: document.getElementById('f-description').value,
+        price: document.getElementById('f-price').value,
+        old_price: document.getElementById('f-old-price').value,
+        category: document.getElementById('f-category').value,
+        stock: stockInput.value,
+        badge: document.getElementById('f-badge').value,
+        image: document.getElementById('f-image').value,
+        active: document.getElementById('f-active').checked ? 1 : 0,
+        variants,
+      };
+
+      try {
+        await api(editingId ? `/api/admin/products/${editingId}` : '/api/admin/products', {
+          method: editingId ? 'PUT' : 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+        });
+        closeForm();
+        loadProducts();
+      } catch (err) {
+        formError.textContent = err.message;
+        formError.classList.remove('hidden');
+      } finally {
+        saveBtn.disabled = false;
+      }
+    });
+
+    // ---------- Produits : boutons Modifier / Supprimer ----------
+    list.addEventListener('click', async (e) => {
+      const btn = e.target.closest('button[data-action]');
+      if (!btn) return;
+      const id = Number(btn.dataset.id);
+      const product = products.find(p => p.id === id);
+      if (!product) return;
+
+      if (btn.dataset.action === 'edit') {
+        openForm(product);
+      } else if (btn.dataset.action === 'delete') {
+        if (!confirm(`Supprimer « ${product.name} » ?`)) return;
+        try {
+          const result = await api(`/api/admin/products/${id}`, { method: 'DELETE' });
+          if (result.hidden) {
+            alert('Ce produit figure dans des commandes : il a été masqué de la boutique au lieu d\'être supprimé.');
+          }
+          loadProducts();
+        } catch (err) {
+          alert(err.message);
+        }
+      }
+    });
+
+    // ---------- Commandes ----------
+    const ordersList = document.getElementById('orders-list');
+    const copyEmailsBtn = document.getElementById('copy-emails');
+    const copyNote = document.getElementById('copy-note');
+    const STATUSES = ['en attente', 'confirmée', 'expédiée', 'livrée', 'annulée'];
+    const STATUS_STYLES = {
+      'en attente': 'bg-poudre text-encre',
+      'confirmée':  'bg-terracotta/20 text-terracotta',
+      'expédiée':   'bg-encre/10 text-encre',
+      'livrée':     'bg-encre text-ivoire',
+      'annulée':    'bg-white border border-encre/30 text-encre/50 line-through',
+    };
+    let collectedEmails = [];
+    let noteTimer;
+
+    function formatDate(sqlDate) {
+      // SQLite enregistre l'heure en UTC
+      const d = new Date(String(sqlDate).replace(' ', 'T') + 'Z');
+      return d.toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' });
+    }
+
+    // 0555123456 -> 0555 12 34 56
+    function formatPhone(phone) {
+      return String(phone).replace(/^(\d{4})(\d{2})(\d{2})(\d{2})$/, '$1 $2 $3 $4');
+    }
+
+    function deliveryBadge(o) {
+      if (o.delivery_type === 'domicile') {
+        return '<span class="inline-block text-[11px] uppercase tracking-widest bg-encre text-ivoire px-3 py-1">À domicile</span>';
+      }
+      if (o.delivery_type === 'bureau') {
+        return '<span class="inline-block text-[11px] uppercase tracking-widest bg-terracotta text-ivoire px-3 py-1">Bureau de livraison</span>';
+      }
+      return '';
+    }
+
+    function orderCard(o) {
+      const items = o.items.map(it => {
+        const idBadge = it.product_id
+          ? `<span class="inline-block align-middle mr-2 text-[10px] font-medium tracking-widest bg-encre text-ivoire px-2 py-0.5 rounded-full" title="Numéro d'identification du produit">ID ${it.product_id}</span>`
+          : '';
+        const variant = it.color || it.size
+          ? `<span class="block text-xs text-encre/60">${esc([it.color, it.size].filter(Boolean).join(' · '))}</span>`
+          : '';
+        return `
+        <li class="flex justify-between gap-4 text-sm">
+          <span>${idBadge}${esc(it.name)} <span class="text-encre/50">× ${it.quantity}</span>${variant}</span>
+          <span>${euro.format(it.price * it.quantity)}</span>
+        </li>`;
+      }).join('');
+
+      const options = STATUSES.map(s =>
+        `<option value="${s}" ${s === o.status ? 'selected' : ''}>${s}</option>`).join('');
+      const locked = o.status === 'annulée' ? 'disabled' : '';
+
+      // Coordonnées de la cliente
+      const phone = o.phone
+        ? `<p><a href="tel:${esc(o.phone)}" class="text-terracotta font-medium hover:underline">${esc(formatPhone(o.phone))}</a></p>`
+        : '';
+      const place = o.wilaya
+        ? `<p class="font-medium">${esc(o.wilaya)}${o.commune ? ', ' + esc(o.commune) : ''}</p>`
+        : '';
+      const badge = deliveryBadge(o);
+
+      let address = '';
+      if (o.delivery_type === 'bureau') {
+        address = '<p class="text-xs text-encre/60">Pense à confirmer le bureau de livraison avec la cliente par téléphone.</p>';
+      } else if (o.address) {
+        address = `<p class="text-encre/70">${esc(o.address)}</p>`;
+      }
+
+      const email = o.email
+        ? `<p class="text-xs"><a href="mailto:${esc(o.email)}" class="text-encre/60 hover:text-terracotta hover:underline">${esc(o.email)}</a></p>`
+        : '';
+
+      return `
+        <article class="bg-white/60 border border-poudre p-4 sm:p-6">
+          <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+            <div>
+              <h3 class="font-serif text-2xl">Commande n°${o.id}</h3>
+              <p class="text-xs text-encre/60">${formatDate(o.created_at)}</p>
+            </div>
+            <span class="text-[11px] uppercase tracking-widest px-3 py-1 ${STATUS_STYLES[o.status] || ''}">${esc(o.status)}</span>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-6">
+            <div class="text-sm space-y-2">
+              <p class="font-medium text-base">${esc(o.customer_name)}</p>
+              ${phone}
+              ${place}
+              ${badge ? `<p>${badge}</p>` : ''}
+              ${address}
+              ${email}
+            </div>
+            <div>
+              <ul class="space-y-2 pb-3 mb-3 border-b border-poudre">${items}</ul>
+              <p class="flex justify-between font-medium"><span>Total</span><span>${euro.format(o.total)}</span></p>
+            </div>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-poudre flex flex-wrap items-center gap-3">
+            <label for="status-${o.id}" class="text-xs uppercase tracking-widest">Statut</label>
+            <select id="status-${o.id}" data-order="${o.id}" ${locked}
+              class="order-status bg-white border border-encre/30 px-3 py-2 text-sm focus:outline-none focus:border-terracotta disabled:opacity-60">
+              ${options}
+            </select>
+          </div>
+        </article>`;
+    }
+
+    // Emails collectés (sans doublons), pour prévenir des nouveautés
+    function updateEmailsButton(orders) {
+      const seen = new Set();
+      collectedEmails = [];
+      for (const o of orders) {
+        const email = String(o.email || '').trim();
+        if (email && !seen.has(email.toLowerCase())) {
+          seen.add(email.toLowerCase());
+          collectedEmails.push(email);
+        }
+      }
+      copyEmailsBtn.textContent = `Copier les emails (${collectedEmails.length})`;
+      copyEmailsBtn.disabled = collectedEmails.length === 0;
+    }
+
+    function showCopyNote(message) {
+      copyNote.textContent = message;
+      copyNote.classList.remove('hidden');
+      clearTimeout(noteTimer);
+      noteTimer = setTimeout(() => copyNote.classList.add('hidden'), 4000);
+    }
+
+    copyEmailsBtn.addEventListener('click', async () => {
+      const text = collectedEmails.join(', ');
+      try {
+        await navigator.clipboard.writeText(text);
+        showCopyNote(`${collectedEmails.length} email${collectedEmails.length > 1 ? 's' : ''} copié${collectedEmails.length > 1 ? 's' : ''}. Colle-les dans le champ « Cci » de ton message.`);
+      } catch {
+        window.prompt('Copie les emails (Ctrl + C) :', text);
+      }
+    });
+
+    async function loadOrders() {
+      try {
+        const orders = await api('/api/admin/orders');
+        updateEmailsButton(orders);
+        ordersList.innerHTML = orders.length
+          ? orders.map(orderCard).join('')
+          : '<p class="text-encre/60">Aucune commande pour le moment.</p>';
+      } catch (err) {
+        ordersList.innerHTML = `<p class="text-terracotta">${esc(err.message)}</p>`;
+      }
+    }
+
+    ordersList.addEventListener('change', async (e) => {
+      const select = e.target.closest('select.order-status');
+      if (!select) return;
+      const id = select.dataset.order;
+      const status = select.value;
+
+      if (status === 'annulée' &&
+          !confirm('Annuler cette commande ? Les articles seront remis en stock et l\'annulation est définitive.')) {
+        loadOrders();
+        return;
+      }
+
+      try {
+        await api(`/api/admin/orders/${id}/status`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status }),
+        });
+      } catch (err) {
+        alert(err.message);
+      }
+      loadOrders();
+      loadProducts(); // le stock a peut-être changé
+    });
+
+    document.getElementById('refresh-orders').addEventListener('click', loadOrders);
+
+    // ---------- Statistiques ----------
+    const statsContent = document.getElementById('stats-content');
+
+    function statCard(label, value, sub) {
+      return `
+        <div class="bg-white/60 border border-poudre p-5">
+          <p class="text-xs uppercase tracking-widest text-encre/60">${esc(label)}</p>
+          <p class="font-serif text-4xl mt-2">${esc(value)}</p>
+          ${sub ? `<p class="text-xs text-encre/60 mt-1">${esc(sub)}</p>` : ''}
+        </div>`;
+    }
+
+    // Construit les 30 derniers jours (jours sans vente = 0), en UTC comme SQLite
+    function last30Days(daily) {
+      const byDay = new Map(daily.map(d => [d.day, d]));
+      const days = [];
+      for (let i = 29; i >= 0; i--) {
+        const d = new Date();
+        d.setUTCDate(d.getUTCDate() - i);
+        const key = d.toISOString().slice(0, 10);
+        const row = byDay.get(key);
+        days.push({ day: key, revenue: row ? row.revenue : 0, orders: row ? row.orders : 0 });
+      }
+      return days;
+    }
+
+    function chartHtml(daily) {
+      const days = last30Days(daily);
+      const max = Math.max(...days.map(d => d.revenue), 0);
+
+      const bars = days.map(d => {
+        const height = max > 0 ? Math.max((d.revenue / max) * 100, d.revenue > 0 ? 4 : 0) : 0;
+        const label = new Date(d.day + 'T00:00:00Z').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+        const title = `${label} : ${euro.format(d.revenue)} (${d.orders} commande${d.orders > 1 ? 's' : ''})`;
+        return `
+          <div class="flex-1 h-full flex items-end" title="${esc(title)}">
+            <div class="w-full ${d.revenue > 0 ? 'bg-terracotta' : 'bg-poudre/60'}" style="height:${height || 2}%"></div>
+          </div>`;
+      }).join('');
+
+      const fmt = s => new Date(s + 'T00:00:00Z').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+
+      return `
+        <div class="bg-white/60 border border-poudre p-5">
+          <h2 class="font-serif text-2xl mb-4">Chiffre d'affaires, 30 derniers jours</h2>
+          <div class="flex items-end gap-[3px] h-44">${bars}</div>
+          <div class="flex justify-between text-xs text-encre/60 mt-2">
+            <span>${fmt(days[0].day)}</span><span>${fmt(days[days.length - 1].day)}</span>
+          </div>
+          ${max === 0 ? '<p class="text-sm text-encre/60 mt-3">Aucune vente sur la période.</p>' : ''}
+        </div>`;
+    }
+
+    function topProductsHtml(top) {
+      const body = top.length
+        ? `<ol class="space-y-3">${top.map((p, i) => `
+            <li class="flex items-center gap-3 text-sm">
+              <span class="w-6 h-6 rounded-full bg-poudre text-xs flex items-center justify-center shrink-0">${i + 1}</span>
+              <span class="flex-1 min-w-0 truncate">${esc(p.name)}</span>
+              <span class="text-encre/60 shrink-0">${p.sold} vendu${p.sold > 1 ? 's' : ''}</span>
+              <span class="font-medium shrink-0">${euro.format(p.revenue)}</span>
+            </li>`).join('')}</ol>`
+        : '<p class="text-sm text-encre/60">Pas encore de ventes.</p>';
+      return `
+        <div class="bg-white/60 border border-poudre p-5">
+          <h2 class="font-serif text-2xl mb-4">Meilleures ventes</h2>
+          ${body}
+        </div>`;
+    }
+
+    function statusHtml(byStatus) {
+      const counts = new Map(byStatus.map(s => [s.status, s.n]));
+      const rows = STATUSES.map(s => `
+        <li class="flex items-center justify-between text-sm">
+          <span class="text-[11px] uppercase tracking-widest px-3 py-1 ${STATUS_STYLES[s]}">${esc(s)}</span>
+          <span class="font-medium">${counts.get(s) || 0}</span>
+        </li>`).join('');
+      return `
+        <div class="bg-white/60 border border-poudre p-5">
+          <h2 class="font-serif text-2xl mb-4">Commandes par statut</h2>
+          <ul class="space-y-3">${rows}</ul>
+        </div>`;
+    }
+
+    function lowStockHtml(low) {
+      const body = low.length
+        ? `<ul class="space-y-3">${low.map(p => `
+            <li class="flex items-center justify-between text-sm">
+              <span class="truncate pr-3">${esc(p.name)}</span>
+              <span class="${p.stock === 0 ? 'text-terracotta font-medium' : ''} shrink-0">${p.stock === 0 ? 'Épuisé' : 'Reste ' + p.stock}</span>
+            </li>`).join('')}</ul>`
+        : '<p class="text-sm text-encre/60">Aucun produit en stock bas.</p>';
+      return `
+        <div class="bg-white/60 border border-poudre p-5">
+          <h2 class="font-serif text-2xl mb-4">Stock bas</h2>
+          ${body}
+        </div>`;
+    }
+
+    async function loadStats() {
+      try {
+        const s = await api('/api/admin/stats');
+        statsContent.innerHTML = `
+          <div class="grid grid-cols-2 xl:grid-cols-5 gap-4 mb-6">
+            ${statCard('Chiffre d\'affaires', euro.format(s.revenue), 'hors commandes annulées')}
+            ${statCard('Commandes', s.orders)}
+            ${statCard('Panier moyen', euro.format(s.average_basket))}
+            ${statCard('Aujourd\'hui', euro.format(s.today.revenue), s.today.orders + ' commande' + (s.today.orders > 1 ? 's' : ''))}
+            ${statCard('Ce mois-ci', euro.format(s.month.revenue), s.month.orders + ' commande' + (s.month.orders > 1 ? 's' : ''))}
+          </div>
+
+          <div class="mb-6">${chartHtml(s.daily)}</div>
+
+          <div class="grid lg:grid-cols-3 gap-6">
+            ${topProductsHtml(s.top_products)}
+            ${statusHtml(s.by_status)}
+            ${lowStockHtml(s.low_stock)}
+          </div>`;
+      } catch (err) {
+        statsContent.innerHTML = `<p class="text-terracotta">${esc(err.message)}</p>`;
+      }
+    }
+
+    document.getElementById('refresh-stats').addEventListener('click', loadStats);
+
+    // ---------- Onglets ----------
+    const tabs = ['produits', 'commandes', 'statistiques'];
+
+    function showTab() {
+      const name = tabs.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'produits';
+      document.querySelectorAll('.tab-panel').forEach(p =>
+        p.classList.toggle('hidden', p.id !== 'tab-' + name));
+      document.querySelectorAll('.tab-link').forEach(l => {
+        const active = l.dataset.tab === name;
+        l.classList.toggle('bg-ivoire/15', active);
+        l.classList.toggle('text-poudre', active);
+      });
+      if (name === 'commandes') loadOrders();
+      if (name === 'produits') loadProducts();
+      if (name === 'statistiques') loadStats();
+    }
+
+    window.addEventListener('hashchange', showTab);
+    showTab();
+  </script>
+
+</body>
+</html>

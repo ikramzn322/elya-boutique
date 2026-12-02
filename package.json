@@ -1,0 +1,9 @@
+{
+    "name": "elya",
+    "version": "1.0.0",
+    "description": "Boutique en ligne ELYA",
+    "main": "server.js",
+    "scripts": {
+      "start": "node --env-file=.env server.js"
+    }
+  }
